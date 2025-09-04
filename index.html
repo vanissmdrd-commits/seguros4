@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestor de Seguros</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body class="light">
+  <div class="container">
+    <header class="appbar">
+      <div class="brand">
+        <div class="logo">🚗</div>
+        <div class="titles">
+          <h1>Gestor de Seguros</h1>
+          <p class="subtitle">Control de pólizas y avisos</p>
+        </div>
+      </div>
+      <div class="actions">
+        <input id="accentPicker" type="color" value="#2563eb" title="Color de acento"/>
+        <button id="themeBtn" class="ghost" title="Cambiar tema">🌗</button>
+        <button id="testMailBtn" title="Probar email">✉️ Probar email</button>
+        <button id="printBtn" class="ghost" title="Imprimir informe">🖨️</button>
+        <button id="exportBtn" class="ghost" title="Exportar JSON">⬇️</button>
+        <label class="file-label ghost" title="Importar JSON">⬆️
+          <input id="importInput" type="file" accept="application/json"/>
+        </label>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <div class="card-header">
+          <h2>Configuración</h2>
+          <p class="muted">Define el correo destino y la antelación por defecto para los avisos.</p>
+        </div>
+        <div class="grid">
+          <label>Email para avisos
+            <input id="notifyEmail" type="email" placeholder="tucorreo@dominio.com"/>
+          </label>
+          <label>Antelación (días)
+            <input id="leadDays" type="number" min="1" value="45"/>
+          </label>
+        </div>
+        <div class="callout">
+          <strong>Información:</strong> El botón <em>“Probar email”</em> intentará enviar un correo usando la función
+          <code>/.netlify/functions/testEmail</code>. En Netlify Drop no hay funciones; en un sitio conectado a repo funcionará con tus variables de entorno de Mailgun.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Nueva póliza</h2>
+        </div>
+        <form id="policyForm" name="polizas" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="polizas"/>
+          <div class="grid">
+            <label>Compañía
+              <input name="compania" id="compania" required/>
+            </label>
+            <label>Nº de póliza
+              <input name="poliza" id="poliza" required/>
+            </label>
+            <label>Fecha de efecto
+              <input name="fecha_efecto" id="fecha_efecto" type="date" required/>
+            </label>
+            <label>Matrícula
+              <input name="matricula" id="matricula" required/>
+            </label>
+            <label>Riesgo
+              <input name="riesgo" id="riesgo" required/>
+            </label>
+            <label>Modelo
+              <input name="modelo" id="modelo" required/>
+            </label>
+            <label>Periodicidad
+              <select name="periodicidad" id="periodicidad">
+                <option value="anual">Anual</option>
+                <option value="semestral">Semestral</option>
+              </select>
+            </label>
+            <label>Email de aviso (para esta póliza)
+              <input name="email_aviso" id="email_aviso" type="email"/>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit">➕ Añadir</button>
+            <button type="button" id="clearBtn" class="ghost">🧹 Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Pólizas</h2>
+          <div class="toolbar">
+            <input id="search" placeholder="Buscar por matrícula, compañía, modelo..."/>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="policiesTable">
+            <thead>
+              <tr>
+                <th>Compañía</th>
+                <th>Póliza</th>
+                <th>Fecha efecto</th>
+                <th>Matrícula</th>
+                <th>Riesgo</th>
+                <th>Modelo</th>
+                <th>Periodicidad</th>
+                <th>Renovación</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <small>Gestor de Seguros · Netlify + Mailgun · Avisos por email con -45 días</small>
+    </footer>
+  </div>
+
+  <dialog id="toast"><p></p><form method="dialog"><button>OK</button></form></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
